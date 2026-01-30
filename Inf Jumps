@@ -1,0 +1,53 @@
+-- Infinite Jump GUI
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local infiniteJump = false
+
+-- GUI
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local Button = Instance.new("TextButton")
+local UICorner = Instance.new("UICorner")
+
+ScreenGui.Parent = game.CoreGui
+ScreenGui.Name = "InfJumpGUI"
+
+Frame.Parent = ScreenGui
+Frame.Size = UDim2.new(0, 200, 0, 80)
+Frame.Position = UDim2.new(0, 20, 0.4, 0)
+Frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+Frame.Active = true
+Frame.Draggable = true
+
+UICorner.Parent = Frame
+UICorner.CornerRadius = UDim.new(0, 12)
+
+Button.Parent = Frame
+Button.Size = UDim2.new(1, -20, 1, -20)
+Button.Position = UDim2.new(0, 10, 0, 10)
+Button.Text = "Infinite Jump : OFF"
+Button.TextColor3 = Color3.new(1,1,1)
+Button.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+Button.Font = Enum.Font.GothamBold
+Button.TextSize = 16
+
+UICorner:Clone().Parent = Button
+
+-- Button Function
+Button.MouseButton1Click:Connect(function()
+	infiniteJump = not infiniteJump
+	Button.Text = "Infinite Jump : " .. (infiniteJump and "ON" or "OFF")
+	Button.BackgroundColor3 = infiniteJump and Color3.fromRGB(0, 170, 0) or Color3.fromRGB(60, 60, 60)
+end)
+
+-- Infinite Jump Logic
+UserInputService.JumpRequest:Connect(function()
+	if infiniteJump then
+		local char = player.Character
+		if char and char:FindFirstChildOfClass("Humanoid") then
+			char:FindFirstChildOfClass("Humanoid"):ChangeState(Enum.HumanoidStateType.Jumping)
+		end
+	end
+end)
